@@ -66,6 +66,8 @@ management:
       probes:
         enabled: true
       show-details: always
+    prometheus:
+      access: read-only
   endpoints:
     access:
       default: none
@@ -82,6 +84,7 @@ management:
         - info
         - logfile
         - loggers
+        - prometheus
         - threaddump
   info:
     env:
@@ -90,6 +93,10 @@ management:
     git:
       enabled: true
       mode: full
+  prometheus:
+    metrics:
+      export:
+        enabled: true
 server:
   port: 8080
 application:
