@@ -208,6 +208,8 @@
     <git-commit-id-plugin.version>10.1.1</git-commit-id-plugin.version>
     <cucumber.version>8.1.0</cucumber.version>
     <springdoc-openapi.version>3.3.0</springdoc-openapi.version>
+    <checksum-maven-plugin.version>1.11</checksum-maven-plugin.version>
+    <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
   </properties>
 
   <build>
@@ -596,6 +598,86 @@
       <plugin>
         <groupId>io.github.git-commit-id</groupId>
         <artifactId>git-commit-id-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>net.nicoulaj.maven.plugins</groupId>
+        <artifactId>checksum-maven-plugin</artifactId>
+        <version>${checksum-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>create-pre-compiled-webapp-checksum</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>files</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>create-compiled-webapp-checksum</id>
+            <phase>compile</phase>
+            <goals>
+              <goal>files</goal>
+            </goals>
+            <configuration>
+              <csvSummaryFile>checksums.csv.old</csvSummaryFile>
+            </configuration>
+          </execution>
+        </executions>
+        <configuration>
+          <fileSets>
+            <fileSet>
+              <directory>${project.basedir}</directory>
+              <includes>
+                <include>src/main/webapp/**/*.*</include>
+                <include>src/test/webapp/**/*.*</include>
+                <include>target/classes/static/**/*.*</include>
+                <include>angular.json</include>
+                <include>package-lock.json</include>
+                <include>package.json</include>
+                <include>pnpm-lock.yaml</include>
+                <include>proxy.conf.json</include>
+                <include>tsconfig.app.json</include>
+                <include>tsconfig.build.json</include>
+                <include>tsconfig.json</include>
+                <include>tsconfig.spec.json</include>
+                <include>vite.config.ts</include>
+                <include>vitest.config.ts</include>
+              </includes>
+            </fileSet>
+          </fileSets>
+          <failOnError>false</failOnError>
+          <failIfNoFiles>false</failIfNoFiles>
+          <individualFiles>false</individualFiles>
+          <algorithms>
+            <algorithm>SHA-1</algorithm>
+          </algorithms>
+          <includeRelativePath>true</includeRelativePath>
+          <quiet>true</quiet>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>${maven-antrun-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>eval-frontend-checksum</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <condition else="false" property="skip.npm" value="true">
+                  <and>
+                    <available file="checksums.csv" filepath="${project.build.directory}" />
+                    <available file="checksums.csv.old" filepath="${project.build.directory}" />
+                    <filesmatch file2="${project.build.directory}/checksums.csv.old" file1="${project.build.directory}/checksums.csv" />
+                  </and>
+                </condition>
+              </target>
+              <exportAntProperties>true</exportAntProperties>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
     <defaultGoal>spring-boot:run</defaultGoal>
