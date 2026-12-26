@@ -9,6 +9,8 @@
     "node": ">=26"
   },
   "scripts": {
+    "watch:html": "onchange 'src/main/resources/templates/**/*.html' -- npm-run-all --serial build:css build:html",
+    "watch:serve": "browser-sync start --no-inject-changes --proxy localhost:8080 --files 'target/classes/templates' 'target/classes/static'",
     "build": "npm-run-all --parallel build:*",
     "build:html": "recursive-copy 'src/main/resources/templates' target/classes/templates -w",
     "build:css": "mkdirp target/classes/static/css && postcss src/main/resources/static/css/*.css -d target/classes/static/css",
@@ -20,11 +22,9 @@
     "build-prod:js": "path-exists src/main/resources/static/js && (mkdirp target/classes/static/js && babel src/main/resources/static/js/ --minified --out-dir target/classes/static/js/) || echo 'No src/main/resources/static/js directory found.'",
     "build-prod:svg": "npm run build:svg",
     "watch": "npm-run-all --parallel watch:*",
-    "watch:html": "onchange 'src/main/resources/templates/**/*.html' -- npm run build:html",
     "watch:css": "onchange 'src/main/resources/static/css/**/*.css' -- npm run build:css",
     "watch:js": "onchange 'src/main/resources/static/js/**/*.js' -- npm run build:js",
     "watch:svg": "onchange 'src/main/resources/static/svg/**/*.svg' -- npm run build:svg",
-    "watch:serve": "browser-sync start --proxy localhost:8080 --files 'target/classes/templates' 'target/classes/static'",
     "build:tsc": "vue-tsc -p tsconfig.build.json --noEmit",
     "build:vite": "vite build --emptyOutDir",
     "dev": "npm-run-all --parallel dev:*",
@@ -41,6 +41,8 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
     "@babel/cli": "8.1.8",
     "autoprefixer": "10.7.1",
     "browser-sync": "3.0.4",
