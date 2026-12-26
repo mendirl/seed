@@ -64,5 +64,6 @@ docker compose -f src/main/docker/keycloak.yml up -d
 - [Cucumber authentication](documentation/cucumber-authentication.md)
 - [Sample](documentation/sample.md)
 - [sonar](documentation/sonar.md)
+- [Thymeleaf](documentation/thymeleaf.md)
 
 <!-- seed4j-needle-documentation -->
