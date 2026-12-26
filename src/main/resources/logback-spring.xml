@@ -36,6 +36,8 @@
   <logger name="com.zaxxer.hikari" level="WARN" />
   <logger name="org.springframework.web" level="ERROR" />
   <logger name="io.swagger.v3.core.converter.ModelConverterContextImpl" level="WARN" />
+  <logger name="org.hibernate.orm" level="WARN" />
+  <logger name="org.hibernate.ejb.HibernatePersistence" level="OFF" />
   <!-- seed4j-needle-logback-add-log -->
 
   <root level="${log.level}">
