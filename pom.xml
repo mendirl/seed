@@ -31,6 +31,16 @@
       <version>${mockito.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+      <version>${jspecify.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.uber.nullaway</groupId>
+      <artifactId>nullaway-annotations</artifactId>
+      <version>${nullaway.version}</version>
+    </dependency>
   </dependencies>
 
   <properties>
@@ -51,6 +61,8 @@
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <checkstyle.version>14.5.0</checkstyle.version>
     <jacoco.version>0.8.16</jacoco.version>
+    <jspecify.version>1.0.1</jspecify.version>
+    <nullaway.version>0.14.4</nullaway.version>
   </properties>
 
   <build>
