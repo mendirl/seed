@@ -22,6 +22,9 @@ spring:
   docker:
     compose:
       enabled: false
+  properties:
+    migrator:
+      fail: on-warning
 server:
   port: 0
 springdoc:
