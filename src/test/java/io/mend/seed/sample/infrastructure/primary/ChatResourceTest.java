@@ -1,0 +1,32 @@
+package io.mend.seed.sample.infrastructure.primary;
+
+import static org.assertj.core.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import io.mend.seed.UnitTest;
+import dev.langchain4j.model.chat.ChatModel;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@UnitTest
+@ExtendWith(MockitoExtension.class)
+class ChatResourceTest {
+
+  private static final String ANSWER = "Hello! How can I assist you today?";
+
+  @Mock
+  private ChatModel chatModel;
+
+  @InjectMocks
+  private ChatResource chat;
+
+  @Test
+  void shouldSendMessage() {
+    when(chatModel.chat("Hello")).thenReturn(ANSWER);
+
+    assertThat(chat.send("Hello")).isEqualTo(ANSWER);
+  }
+}
