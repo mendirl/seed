@@ -59,5 +59,6 @@ docker compose -f src/main/docker/keycloak.yml up -d
 - [Vue OAuth2 Keycloak Authentication Components](documentation/vue-oauth2-keycloak-authentication-components.md)
 - [CORS configuration](documentation/cors-configuration.md)
 - [Cucumber](documentation/cucumber.md)
+- [Kipe authorization](documentation/kipe-authorization.md)
 
 <!-- seed4j-needle-documentation -->
