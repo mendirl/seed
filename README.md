@@ -65,5 +65,6 @@ docker compose -f src/main/docker/keycloak.yml up -d
 - [Sample](documentation/sample.md)
 - [sonar](documentation/sonar.md)
 - [Thymeleaf](documentation/thymeleaf.md)
+- [LangChain4j](documentation/langchain4j.md)
 
 <!-- seed4j-needle-documentation -->

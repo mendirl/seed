@@ -34,3 +34,7 @@ springdoc:
     oauth:
       client-id: web_app
       realm: seed4j
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: seed4j
