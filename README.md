@@ -50,5 +50,6 @@ docker compose -f src/main/docker/postgresql.yml up -d
 - [PostgreSQL](documentation/postgresql.md)
 - [Logs Spy](documentation/logs-spy.md)
 - [Dev tools](documentation/dev-tools.md)
+- [Vue OAuth2 Keycloak Authentication Components](documentation/vue-oauth2-keycloak-authentication-components.md)
 
 <!-- seed4j-needle-documentation -->
