@@ -24,6 +24,7 @@ npm install
 
 ## Local environment
 
+- [Local server](http://localhost:8080)
 
 <!-- seed4j-needle-localEnvironment -->
 
@@ -51,5 +52,6 @@ docker compose -f src/main/docker/postgresql.yml up -d
 - [Logs Spy](documentation/logs-spy.md)
 - [Dev tools](documentation/dev-tools.md)
 - [Vue OAuth2 Keycloak Authentication Components](documentation/vue-oauth2-keycloak-authentication-components.md)
+- [CORS configuration](documentation/cors-configuration.md)
 
 <!-- seed4j-needle-documentation -->
