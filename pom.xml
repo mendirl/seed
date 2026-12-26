@@ -120,6 +120,15 @@
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>nz.net.ultraq.thymeleaf</groupId>
+      <artifactId>thymeleaf-layout-dialect</artifactId>
+      <version>${thymeleaf-layout-dialect.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
     </dependency>
@@ -235,6 +244,7 @@
     <json-web-token.version>0.13.0</json-web-token.version>
     <properties-maven-plugin.version>1.5.0</properties-maven-plugin.version>
     <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
+    <thymeleaf-layout-dialect.version>4.0.1</thymeleaf-layout-dialect.version>
   </properties>
 
   <build>
