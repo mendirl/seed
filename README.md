@@ -53,5 +53,6 @@ docker compose -f src/main/docker/postgresql.yml up -d
 - [Dev tools](documentation/dev-tools.md)
 - [Vue OAuth2 Keycloak Authentication Components](documentation/vue-oauth2-keycloak-authentication-components.md)
 - [CORS configuration](documentation/cors-configuration.md)
+- [Cucumber](documentation/cucumber.md)
 
 <!-- seed4j-needle-documentation -->
